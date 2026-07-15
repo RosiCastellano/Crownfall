@@ -160,6 +160,4 @@ interesting, before spending art on it.
 
 ---
 
-## License
 
-MIT.
