@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Chess — Battle Slice</title>
+<style>
+  :root{
+    --vellum:#e8dcc0; --vellum-dark:#d8c8a3; --ink:#26201a; --ink-soft:#5b4f3f;
+    --gold:#b8892b; --gold-lite:#e0b24e; --blood:#7a2a24; --rule:#b6a175;
+    --corrupt:#4a6b3a; --throne:#c99a3a; --panel:#f2e9d2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#1c1712;color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .frame{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+  header.masthead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:16px}
+  .crest{font-size:30px;color:var(--gold-lite);letter-spacing:.06em}
+  h1{font-size:26px;margin:0;color:var(--vellum);font-weight:600;letter-spacing:.02em}
+  .sub{color:#9c8f74;font-size:13px;font-style:italic;margin-left:auto}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+  @media(max-width:860px){.stage{grid-template-columns:1fr}}
+  .boardwrap{background:var(--vellum);border:3px solid var(--gold);border-radius:4px;
+    box-shadow:0 0 0 1px #000,0 18px 40px rgba(0,0,0,.5);padding:10px;position:relative}
+  canvas{width:100%;height:auto;display:block;border-radius:2px;cursor:pointer}
+  .telegraph{position:absolute;left:50%;top:12px;transform:translateX(-50%);
+    background:rgba(30,24,18,.92);color:var(--vellum);border:1px solid var(--gold);
+    padding:8px 16px;border-radius:3px;font-style:italic;font-size:14px;pointer-events:none;
+    max-width:80%;text-align:center;opacity:0;transition:opacity .35s;z-index:5}
+  .telegraph.show{opacity:1}
+  aside{display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:12px 13px}
+  .card h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft);
+    margin:0 0 9px;border-bottom:1px solid var(--rule);padding-bottom:6px;font-weight:700}
+  .tray{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:56px;
+    background:var(--vellum);border:1.5px solid var(--ink-soft);border-radius:3px;
+    padding:6px 4px;cursor:pointer;user-select:none;transition:transform .08s,border-color .1s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-lite) inset}
+  .chip .g{font-size:22px;line-height:1;color:var(--ink)}
+  .chip .n{font-size:10px;letter-spacing:.03em}
+  .hint{font-size:12px;color:var(--ink-soft);font-style:italic;line-height:1.45}
+  .variant-row{display:flex;gap:6px;margin-top:8px}
+  .vbtn{flex:1;font:inherit;font-size:11px;padding:5px 3px;border:1px solid var(--ink-soft);
+    background:var(--vellum);border-radius:3px;cursor:pointer;color:var(--ink)}
+  .vbtn.on{background:var(--ink);color:var(--vellum);border-color:var(--ink)}
+  .btn{width:100%;font:inherit;font-size:15px;padding:11px;border:none;border-radius:3px;
+    background:var(--blood);color:#f4e6c8;cursor:pointer;letter-spacing:.05em;font-weight:600;
+    box-shadow:0 3px 0 #4e1a16;transition:transform .06s}
+  .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #4e1a16}
+  .btn.ghost{background:var(--vellum);color:var(--ink);box-shadow:0 3px 0 var(--rule);border:1px solid var(--rule)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .row{display:flex;gap:8px}
+  .stat{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+  .stat b{color:var(--blood)}
+  .log{font-size:12px;line-height:1.5;height:118px;overflow:hidden;display:flex;
+    flex-direction:column-reverse;font-family:"Courier New",monospace;color:var(--ink-soft)}
+  .log div{padding:1px 0;border-bottom:1px dotted var(--vellum-dark)}
+  .log .big{color:var(--blood);font-weight:700}
+  .log .good{color:var(--corrupt)}
+  .banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    flex-direction:column;gap:10px;background:rgba(20,16,12,.82);z-index:10;border-radius:2px}
+  .banner.show{display:flex}
+  .banner .t{font-size:40px;color:var(--gold-lite);letter-spacing:.08em}
+  .banner .d{color:var(--vellum);font-style:italic}
+  .banner button{margin-top:6px;font:inherit;font-size:15px;padding:9px 22px;border:1px solid var(--gold);
+    background:transparent;color:var(--vellum);border-radius:3px;cursor:pointer}
+  label.toggle{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-soft);cursor:pointer}
+  footer.note{margin-top:20px;color:#8a7d64;font-size:12px;font-style:italic;line-height:1.6;
+    border-top:1px solid #3a3126;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="masthead">
+    <span class="crest">&#9819;</span>
+    <h1>Living Chess</h1>
+    <span class="sub">battle slice — place, then watch the line hold</span>
+  </header>
+
+  <div class="stage">
+    <div class="boardwrap">
+      <div class="telegraph" id="tele"></div>
+      <canvas id="cv" width="720" height="720"></canvas>
+      <div class="banner" id="banner">
+        <div class="t" id="bt">&mdash;</div>
+        <div class="d" id="bd"></div>
+        <button id="bbtn">Continue</button>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h2>Muster</h2>
+        <div class="tray" id="tray"></div>
+        <div class="variant-row" id="vrow" style="display:none">
+          <button class="vbtn" data-v="lancer">Lancer</button>
+          <button class="vbtn" data-v="paladin">Paladin</button>
+          <button class="vbtn" data-v="dragoon">Dragoon</button>
+        </div>
+        <p class="hint" id="phase-hint"></p>
+      </div>
+
+      <div class="card">
+        <div class="row"><button class="btn" id="start">Sound the Charge &#9656;</button></div>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" id="reset">Reset run</button></div>
+        <div style="margin-top:10px">
+          <div class="stat">Wave <b id="wn">1 / 3</b></div>
+          <div class="stat">Throne <b id="throne">100</b></div>
+          <label class="toggle"><input type="checkbox" id="lines"> show target lines</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Chronicle</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="note">
+    Vertical slice: does real-time on 8&times;8 read clearly? Units and monsters are defined as
+    <b>data</b> (<code>src/data/*.json</code>) plus a named <b>behavior</b> — the engine never mentions
+    "knight" or "dragon". Click a placed Knight during setup to convert its variant.
+  </footer>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

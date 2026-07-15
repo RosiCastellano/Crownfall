@@ -1,0 +1,6 @@
+{
+  "skeleton": { "name": "Skeleton", "letter": "S", "tag": "undead", "hp": 34,  "speed": 1.6, "range": 0.6, "dmg": 8,  "atkCd": 1.0, "role": "swarm" },
+  "slime":    { "name": "Slime",    "letter": "o", "tag": "beast",  "hp": 74,  "speed": 1.1, "range": 0.6, "dmg": 11, "atkCd": 1.2, "role": "splitter" },
+  "wolf":     { "name": "Wolf",     "letter": "W", "tag": "beast",  "hp": 46,  "speed": 3.1, "range": 0.6, "dmg": 13, "atkCd": 0.85, "role": "flanker" },
+  "golem":    { "name": "Golem",    "letter": "G", "tag": "beast",  "hp": 430, "speed": 0.7, "range": 0.8, "dmg": 34, "atkCd": 1.6, "role": "brute" }
+}

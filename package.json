@@ -1,0 +1,12 @@
+{
+  "name": "living-chess",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Real-time chess-defense auto-battler — data-driven vertical slice.",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "test": "node test/smoke.mjs"
+  },
+  "keywords": ["auto-battler", "roguelike", "chess", "game", "data-driven"],
+  "license": "MIT"
+}

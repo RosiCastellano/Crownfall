@@ -1,0 +1,7 @@
+{
+  "knight": {
+    "lancer":  { "label": "Lancer",  "role": "charge", "dmg": 26, "atkCd": 1.3, "note": "charges + stuns on impact" },
+    "paladin": { "label": "Paladin", "role": "tank",   "hp": 280, "speed": 1.3, "dmg": 12, "note": "taunts nearby foes, shields self" },
+    "dragoon": { "label": "Dragoon", "role": "leap",   "dmg": 15, "atkCd": 1.4, "note": "leaps to clusters, splash damage" }
+  }
+}

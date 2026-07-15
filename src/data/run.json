@@ -1,0 +1,5 @@
+{
+  "startingRoster": ["pawn", "pawn", "pawn", "knight", "bishop", "rook", "queen"],
+  "throneHp": 100,
+  "healBetweenWaves": 40
+}

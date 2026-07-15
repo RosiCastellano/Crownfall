@@ -1,0 +1,14 @@
+[
+  {
+    "tele": "A rabble of Skeletons tests the gate. Single-target picks them off — but they come in numbers.",
+    "spawn": [ ["skeleton", 6] ]
+  },
+  {
+    "tele": "Skeletons again, and Slimes that split when struck. Overkill is wasted here — spread the wounds.",
+    "spawn": [ ["skeleton", 4], ["slime", 3] ]
+  },
+  {
+    "tele": "Wolves flank fast for your backline, and a Golem lumbers behind. Screen your Bishop. Hunt the Golem.",
+    "spawn": [ ["wolf", 4], ["golem", 1] ]
+  }
+]
